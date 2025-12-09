@@ -1,4 +1,5 @@
-import { Component, model } from '@angular/core';
+import { EventsService } from './../../core/events.service';
+import { Component, inject, model } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 @Component({
