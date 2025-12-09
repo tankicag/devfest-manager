@@ -2,6 +2,7 @@ import { EventsService } from './../../core/events.service';
 import { Component, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
+import { CartService } from '../../core/cart.service';
 
 @Component({
   selector: 'app-event-details',
@@ -46,6 +47,7 @@ import { DatePipe } from '@angular/common';
             </div>
 
             <button
+              (click)="addTicket()"
               class="w-full bg-blue-600 text-white py-3 rounded-lg font-bold hover:bg-blue-700 shadow-lg transition"
             >
               Buy Tickets
@@ -61,6 +63,11 @@ export class EventDetails {
   readonly id = input.required<string>();
 
   readonly eventsService = inject(EventsService);
+  readonly cartService = inject(CartService);
 
   readonly eventResource = this.eventsService.getEventResource(this.id);
+
+  addTicket() {
+    this.cartService.addTicket(this.id());
+  }
 }
