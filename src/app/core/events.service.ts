@@ -1,6 +1,8 @@
+import { CreateEvent } from './../features/admin/create-event';
 import { HttpClient, httpResource } from '@angular/common/http';
-import { inject, Injectable, Query, Signal } from '@angular/core';
+import { inject, Injectable, Query, signal, Signal } from '@angular/core';
 import { DevFestEvent } from '../models/event.model';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -24,5 +26,9 @@ export class EventsService {
 
   deleteEvent(id: string) {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  }
+
+  createEvent(event: Omit<DevFestEvent, 'id'>) {
+    return this.http.post<DevFestEvent>(this.apiUrl, event);
   }
 }
