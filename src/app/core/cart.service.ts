@@ -2,9 +2,10 @@ import { HttpClient } from '@angular/common/http';
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { TICKETS_URL } from './tokens';
 
-interface TicketEntry {
-  id: string;
-  eventId: string;
+// Shape of data from json-server
+export interface TicketEntry {
+  id: string; // database ID
+  eventId: string; // our actual event ID
 }
 
 @Injectable({
